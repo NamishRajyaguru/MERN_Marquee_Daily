@@ -1,22 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sudio Namma | Branding, Designing & Webflow</title>
+  <title>Studio Namma | Branding, Design & Webflow</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="fixed-menu"></div>
-  <div class="pointer"></div>
-  <nav class="navbar">
+  <!-- Overlay Navigation Menu -->
+  <div class="fixed-menu" id="fixedMenu">
+    <div class="menu-header">
+      <span class="menu-logo">STUDIO NAMMA</span>
+      <button class="close-menu-btn" id="closeMenuBtn">&times;</button>
+    </div>
+    <div class="menu-content">
+      <nav class="menu-links">
+        <a href="#hero" class="menu-item">01. HOME</a>
+        <a href="#work" class="menu-item">02. WORK</a>
+        <a href="#services" class="menu-item">03. SERVICES</a>
+        <a href="#about" class="menu-item">04. PHILOSOPHY</a>
+        <a href="#contact" class="menu-item">05. LET'S TALK</a>
+      </nav>
+      <div class="menu-footer">
+        <div class="menu-col">
+          <h4>LOCATIONS</h4>
+          <p>Paris • Barcelona • London</p>
+        </div>
+        <div class="menu-col">
+          <h4>GET IN TOUCH</h4>
+          <p>hello@studionamma.com</p>
+        </div>
+        <div class="menu-col">
+          <h4>FOLLOW US</h4>
+          <div class="menu-socials">
+            <a href="#" target="_blank">Instagram</a>
+            <a href="#" target="_blank">LinkedIn</a>
+            <a href="#" target="_blank">Twitter / X</a>
+            <a href="#" target="_blank">Awwwards</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Pointer Dot -->
+  <div class="pointer" id="pointer"></div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar" id="navbar">
     <div class="right">
       <div class="logo">
-        <span>STUDIO NAMMA</span>
+        <a href="#hero">STUDIO NAMMA</a>
       </div>
 
-      <div class="mode">
-        <span>DARK</span>
+      <div class="mode" id="themeToggle" title="Toggle Theme">
+        <span id="modeText">DARK</span>
         <span>MODE</span>
       </div>
     </div>
@@ -26,29 +66,364 @@
         <span id="menuBtn">MENU</span>
       </div>
 
-      <div class="connect">
+      <div class="connect" id="talkBtn">
         <span>LET'S TALK</span>
       </div>
     </div>
   </nav>
 
-  <section class="hero">
+  <!-- Hero Banner -->
+  <section class="hero" id="hero">
     <p>WE THINK</p>
     <p>CRAFT AND</p>
     <p>DESIGN</p>
   </section>
 
-  <div class="cursor-box">
-    <video style="width: 400px; height: 400px; border-radius: 20px;" src="https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985%2F68dfa5030619737bde7460e5_Home-Hero-DK%20ModeV4-transcode.mp4" autoplay muted loop></video>
+  <!-- Interactive Floating Video Cursor Box -->
+  <div class="cursor-box" id="cursorBox">
+    <video style="width: 320px; height: 320px; border-radius: 20px; object-fit: cover;"
+      src="https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985%2F68dfa5030619737bde7460e5_Home-Hero-DK%20ModeV4-transcode.mp4"
+      autoplay muted loop></video>
   </div>
 
+  <!-- Video Showcase -->
   <section class="videoshell">
-    <iframe src="https://player.vimeo.com/video/1127104834?autoplay=1&loop=1&muted=1&background=1" style="width: 100vw; height: 100vh; border: 0;" allow="autoplay; fullscreen" frameborder="0"></iframe>
+    <iframe src="https://player.vimeo.com/video/1127104834?autoplay=1&loop=1&muted=1&background=1"
+      style="width: 100vw; height: 100vh; border: 0;" allow="autoplay; fullscreen" frameborder="0"></iframe>
   </section>
 
-  <section style="width: 100vw; height: 100vh;">
-
+  <!-- Hover Card Stack Detail Section -->
+  <section class="hero-text">
+    <div>IT'S NEVER "JUST A WEBSITE". </div>
+    <div>
+      EVERY
+      <span class="hover-trigger">
+        DETAIL
+        <div class="image-stack">
+          <img src="assets/img1.webp" alt="1" class="stack-card">
+          <img src="assets/img2.webp" alt="2" class="stack-card">
+          <img src="assets/img3.webp" alt="3" class="stack-card">
+          <img src="assets/img4.webp" alt="4" class="stack-card">
+        </div>
+      </span>
+      MATTERS.
+    </div>
+    <div> WE CRAFT DIGITAL EXPERIENCES.</div>
+    <div>YOUR DESIGN. OUR OBSESSION.</div>
+    <div>
+      YOUR BRAND, OUR
+      <span class="hover-trigger">
+        PLAYGROUND
+        <div class="image-stack">
+          <img src="assets/img1.webp" alt="1" class="stack-card">
+          <img src="assets/img2.webp" alt="2" class="stack-card">
+          <img src="assets/img3.webp" alt="3" class="stack-card">
+          <img src="assets/img4.webp" alt="4" class="stack-card">
+        </div>
+      </span>
+    </div>
   </section>
+
+  <!-- Infinite Scrolling Marquee Banner -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span>BRANDING • WEBFLOW DEVELOPMENT • UI/UX DESIGN • MOTION • DIGITAL EXPERIENCES • CREATIVE DIRECTION •&nbsp;</span>
+      <span>BRANDING • WEBFLOW DEVELOPMENT • UI/UX DESIGN • MOTION • DIGITAL EXPERIENCES • CREATIVE DIRECTION •&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Portfolio / Selected Works Section -->
+  <section class="section-work" id="work">
+    <div class="section-header">
+      <div>
+        <span class="section-tag">PORTFOLIO</span>
+        <h2 class="section-title">SELECTED WORKS</h2>
+      </div>
+      <p class="section-sub">A collection of custom web experiences and identity systems crafted with technical precision.</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="branding">BRANDING</button>
+      <button class="filter-btn" data-filter="webflow">WEBFLOW</button>
+      <button class="filter-btn" data-filter="design">DESIGN</button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="projects-grid">
+      <div class="project-card" data-category="branding" data-title="Aura Luxury Identity" data-year="2026"
+        data-desc="Complete brand positioning, typography design, and minimalist aesthetic identity for high fashion house Aura."
+        data-img="assets/work1.png">
+        <div class="card-img-wrapper">
+          <img src="assets/work1.png" alt="Aura Luxury Identity">
+          <div class="card-overlay"><span>VIEW PROJECT →</span></div>
+        </div>
+        <div class="card-info">
+          <h3>Aura Luxury Identity</h3>
+          <div class="card-meta">
+            <span>BRANDING</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="webflow" data-title="Kroma Interactive Web System" data-year="2025"
+        data-desc="High-performance custom Webflow website built with custom animations and CMS structure for digital tech scaleup."
+        data-img="assets/work2.png">
+        <div class="card-img-wrapper">
+          <img src="assets/work2.png" alt="Kroma Interactive Web System">
+          <div class="card-overlay"><span>VIEW PROJECT →</span></div>
+        </div>
+        <div class="card-info">
+          <h3>Kroma Interactive System</h3>
+          <div class="card-meta">
+            <span>WEBFLOW</span>
+            <span>2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="design" data-title="Editorial Creative Direction" data-year="2026"
+        data-desc="Art direction, photo curation, and digital design layout for European fashion magazine."
+        data-img="assets/work3.png">
+        <div class="card-img-wrapper">
+          <img src="assets/work3.png" alt="Editorial Creative Direction">
+          <div class="card-overlay"><span>VIEW PROJECT →</span></div>
+        </div>
+        <div class="card-info">
+          <h3>Editorial Creative Direction</h3>
+          <div class="card-meta">
+            <span>DESIGN</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="design" data-title="Veloce Mobile Experience" data-year="2025"
+        data-desc="Futuristic UI/UX design system and mobile application prototype built for next-gen fintech product."
+        data-img="assets/work4.png">
+        <div class="card-img-wrapper">
+          <img src="assets/work4.png" alt="Veloce Mobile Experience">
+          <div class="card-overlay"><span>VIEW PROJECT →</span></div>
+        </div>
+        <div class="card-info">
+          <h3>Veloce Mobile Experience</h3>
+          <div class="card-meta">
+            <span>DESIGN</span>
+            <span>2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="webflow" data-title="Namma Lab Portal" data-year="2026"
+        data-desc="Internal creative lab portal demonstrating interactive canvas animations and dark-mode transitions."
+        data-img="assets/img1.webp">
+        <div class="card-img-wrapper">
+          <img src="assets/img1.webp" alt="Namma Lab Portal">
+          <div class="card-overlay"><span>VIEW PROJECT →</span></div>
+        </div>
+        <div class="card-info">
+          <h3>Namma Lab Portal</h3>
+          <div class="card-meta">
+            <span>WEBFLOW</span>
+            <span>2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="branding" data-title="Atelier Paris Guidelines" data-year="2025"
+        data-desc="Comprehensive brand guidelines, print assets, and digital design tokens for Parisian interior studio."
+        data-img="assets/img2.webp">
+        <div class="card-img-wrapper">
+          <img src="assets/img2.webp" alt="Atelier Paris Guidelines">
+          <div class="card-overlay"><span>VIEW PROJECT →</span></div>
+        </div>
+        <div class="card-info">
+          <h3>Atelier Paris Guidelines</h3>
+          <div class="card-meta">
+            <span>BRANDING</span>
+            <span>2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Capabilities Section -->
+  <section class="section-services" id="services">
+    <div class="section-header">
+      <span class="section-tag">CAPABILITIES</span>
+      <h2 class="section-title">WHAT WE DO</h2>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-box">
+        <span class="service-num">01</span>
+        <h3>BRANDING & STRATEGY</h3>
+        <p>We create unforgettable brand identities. From visual positioning and typography systems to tone of voice and complete brand books.</p>
+        <ul class="service-list">
+          <li>Visual Identity</li>
+          <li>Art Direction</li>
+          <li>Brand Positioning</li>
+          <li>Typography Systems</li>
+        </ul>
+      </div>
+
+      <div class="service-box">
+        <span class="service-num">02</span>
+        <h3>WEBFLOW DEVELOPMENT</h3>
+        <p>We build tailored, ultra-fast Webflow websites without rigid templates. Engineered with responsive design, custom JS, and smooth interactions.</p>
+        <ul class="service-list">
+          <li>Custom Webflow Sites</li>
+          <li>CMS Architecture</li>
+          <li>GSAP Animations</li>
+          <li>SEO & Performance</li>
+        </ul>
+      </div>
+
+      <div class="service-box">
+        <span class="service-num">03</span>
+        <h3>DIGITAL PRODUCTS & UI/UX</h3>
+        <p>User-centric design solutions crafted with extreme precision. We turn complex ideas into intuitive, high-converting digital products.</p>
+        <ul class="service-list">
+          <li>Interface Design (UI)</li>
+          <li>User Experience (UX)</li>
+          <li>Design Systems</li>
+          <li>Interactive Prototypes</li>
+        </ul>
+      </div>
+
+      <div class="service-box">
+        <span class="service-num">04</span>
+        <h3>MOTION & CREATIVE LAB</h3>
+        <p>Bringing web interfaces to life through subtle micro-animations, cinematic media showcases, and dynamic interactive elements.</p>
+        <ul class="service-list">
+          <li>Micro-Animations</li>
+          <li>3D & Canvas Effects</li>
+          <li>Video Showcase Design</li>
+          <li>Creative Direction</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Philosophy & Stats Section -->
+  <section class="section-about" id="about">
+    <div class="about-container">
+      <div class="about-text">
+        <span class="section-tag">OUR PHILOSOPHY</span>
+        <h2>WE BRIDGE THE GAP BETWEEN AESTHETIC DESIGN & TECHNICAL OBSESSION.</h2>
+        <p>Based in Paris, Barcelona, and London, Studio Namma functions as a creative lab for ambitious brands. We don't settle for "just another website". We craft tailored digital experiences where every line of code and every pixel matters.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number">40+</span>
+          <span class="stat-label">PROJECTS DELIVERED</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">99%</span>
+          <span class="stat-label">CLIENT SATISFACTION</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">12</span>
+          <span class="stat-label">DESIGN AWARDS</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">CRAFT & OBSESSION</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section-contact" id="contact">
+    <div class="contact-header">
+      <span class="section-tag">GET IN TOUCH</span>
+      <h2>HAVE A PROJECT IN MIND?<br>LET'S TALK.</h2>
+      <p>Tell us about your brand, goals, and timeline. We'll get back to you within 24 hours.</p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="userName">YOUR NAME *</label>
+          <input type="text" id="userName" required placeholder="e.g. John Doe">
+        </div>
+        <div class="form-group">
+          <label for="userEmail">YOUR EMAIL *</label>
+          <input type="email" id="userEmail" required placeholder="e.g. john@company.com">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>SERVICES YOU NEED</label>
+        <div class="service-checkboxes">
+          <label class="chip"><input type="checkbox" value="Branding"> Branding</label>
+          <label class="chip"><input type="checkbox" value="Webflow"> Webflow Development</label>
+          <label class="chip"><input type="checkbox" value="UI/UX"> UI/UX Design</label>
+          <label class="chip"><input type="checkbox" value="Creative Direction"> Creative Direction</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="userMessage">PROJECT DETAILS *</label>
+        <textarea id="userMessage" rows="5" required placeholder="Tell us about your project requirements, budget, and target timeline..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">SEND MESSAGE →</button>
+
+      <div class="form-success" id="formSuccess">
+        ✓ Thank you! Your message has been sent successfully. We will get back to you soon.
+      </div>
+    </form>
+  </section>
+
+  <!-- Modal for Project Showcase -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-body">
+        <div class="modal-img-wrapper">
+          <img id="modalImg" src="" alt="Project Preview">
+        </div>
+        <div class="modal-details">
+          <div class="modal-header">
+            <span class="modal-category" id="modalCategory">CATEGORY</span>
+            <span class="modal-year" id="modalYear">2026</span>
+          </div>
+          <h2 id="modalTitle">Project Title</h2>
+          <p id="modalDesc">Project description goes here...</p>
+          <div class="modal-cta">
+            <a href="#contact" class="btn-modal-contact" id="modalContactBtn">DISCUSS SIMILAR PROJECT</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <h1 class="big-footer-logo">STUDIO NAMMA</h1>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        © 2026 STUDIO NAMMA. CRAFTED WITH OBSESSION. ALL RIGHTS RESERVED.
+      </div>
+      <div class="footer-links">
+        <a href="#hero">HOME</a>
+        <a href="#work">WORK</a>
+        <a href="#services">SERVICES</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+      <button class="back-to-top" id="backToTop">BACK TO TOP ↑</button>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
-</html>
+
+</html>
