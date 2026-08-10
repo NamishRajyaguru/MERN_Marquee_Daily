@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #5c94fc;
+    font-family: sans-serif;
+}
+
+.game {
+    position: relative;
+    width: 1000px;
+    height: 500px;
+    border: 3px solid black;
+    overflow: hidden;
+    background: linear-gradient(#5c94fc, #87ceeb);
+}
+
+.world {
+    position: absolute;
+    width: 4000px;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+.ground {
+    width: 4000px;
+    height: 70px;
+    background: saddlebrown;
+    border-top: 6px solid #48a018;
+    position: absolute;
+    bottom: 0;
+}
+
+/* Clouds */
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 40px;
+    background: white;
+    border-radius: 20px;
+}
+
+.cloud1 {
+    top: 50px;
+    left: 200px;
+}
+
+.cloud2 {
+    top: 80px;
+    left: 600px;
+}
+
+.cloud3 {
+    top: 60px;
+    left: 1200px;
+}
+
+/* Question Blocks */
+.question {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    bottom: 180px;
+    background: #f8b800;
+    border: 2px solid black;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 36px;
+    user-select: none;
+}
+
+.q1 { left: 300px; }
+.q2 { left: 450px; }
+.q3 { left: 550px; }
+
+/* Bricks */
+.brick {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    bottom: 180px;
+    background: #b84418;
+    border: 2px solid black;
+}
+
+.b1 { left: 410px; }
+.b2 { left: 490px; }
+
+/* Pipes */
+.pipe {
+    position: absolute;
+    bottom: 70px;
+    width: 60px;
+}
+
+.pipe1 { left: 700px; height: 80px; }
+.pipe2 { left: 950px; height: 110px; }
+.pipe3 { left: 1300px; height: 140px; }
+
+/* Mushroom */
+.mushroom {
+    position: absolute;
+    bottom: 220px;
+    left: 455px;
+    width: 30px;
+}
+
+/* Mario Player */
+.player {
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    bottom: 70px;
+    left: 50px;
+    background-image: url('assets/mario.gif');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
+}
