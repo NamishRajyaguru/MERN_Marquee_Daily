@@ -1,5 +1,22 @@
 const player = document.querySelector('.player');
 const world = document.querySelector('.world');
+const game = document.querySelector('.game');
+
+// Background Gradient Color Presets
+const gradients = [
+    'linear-gradient(#ff7e5f, #feb47b)', // Sunset Peach
+    'linear-gradient(#6a11cb, #2575fc)', // Purple Blue
+    'linear-gradient(#00b09b, #96c93d)', // Emerald Green
+    'linear-gradient(#f857a6, #ff5858)', // Coral Red
+    'linear-gradient(#141e30, #243b55)', // Dark Night Sky
+    'linear-gradient(#5c94fc, #87ceeb)'  // Classic Sky Blue
+];
+let gradientIndex = 0;
+
+function changeBackgroundGradient() {
+    gradientIndex = (gradientIndex + 1) % gradients.length;
+    game.style.background = gradients[gradientIndex];
+}
 
 // Mario Position & Velocity
 let marioX = 50;
@@ -16,11 +33,11 @@ const keys = {
 // Define Obstacles (Pipes & Blocks)
 const obstacles = [
     // Question blocks & Bricks (bottom: 180px, height: 40px, top: 220px)
-    { left: 300, right: 340, bottom: 180, top: 220 }, // q1
-    { left: 410, right: 450, bottom: 180, top: 220 }, // b1
-    { left: 450, right: 490, bottom: 180, top: 220 }, // q2
-    { left: 490, right: 530, bottom: 180, top: 220 }, // b2
-    { left: 550, right: 590, bottom: 180, top: 220 }, // q3
+    { left: 300, right: 340, bottom: 180, top: 220, isQuestion: true, hit: false }, // q1
+    { left: 410, right: 450, bottom: 180, top: 220, isQuestion: false },             // b1
+    { left: 450, right: 490, bottom: 180, top: 220, isQuestion: true, hit: false }, // q2
+    { left: 490, right: 530, bottom: 180, top: 220, isQuestion: false },             // b2
+    { left: 550, right: 590, bottom: 180, top: 220, isQuestion: true, hit: false }, // q3
 
     // Pipes (bottom: 70px, width: 60px)
     { left: 700, right: 760, bottom: 70, top: 150 }, // pipe1
@@ -94,11 +111,19 @@ function gameLoop() {
             // Landing on top of obstacle
             if (marioY <= obs.top && (marioY - velocityY) >= obs.top) {
                 currentGround = Math.max(currentGround, obs.top);
+                if (obs.isQuestion && !obs.hit) {
+                    obs.hit = true;
+                    changeBackgroundGradient();
+                }
             }
             // Hitting bottom of obstacle
             else if (velocityY > 0 && marioY + marioHeight >= obs.bottom && (marioY - velocityY) + marioHeight <= obs.bottom) {
                 marioY = obs.bottom - marioHeight;
                 velocityY = 0;
+
+                if (obs.isQuestion) {
+                    changeBackgroundGradient();
+                }
             }
         }
     });
@@ -109,6 +134,15 @@ function gameLoop() {
         velocityY = 0;
         isGrounded = true;
     }
+
+    // Reset block hit status when Mario moves away
+    obstacles.forEach(obs => {
+        if (obs.isQuestion) {
+            if (marioX + marioWidth < obs.left || marioX > obs.right) {
+                obs.hit = false;
+            }
+        }
+    });
 
     // 3. Update Mario Element Position
     player.style.left = marioX + 'px';
