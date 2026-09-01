@@ -369,6 +369,40 @@ function greet(name) { // Parameter
 
 greet("Namish"); // Argument
 
+// -----------------------------------------
+// Callback Hell
+// -----------------------------------------
+
+// Callback Hell occurs when callbacks are nested
+// inside other callbacks, making code difficult
+// to read, maintain and debug.
+
+{
+    doTask1(function () {
+
+        doTask2(function () {
+
+            doTask3(function () {
+
+                doTask4(function () {
+
+                    console.log("All tasks completed");
+
+                });
+
+            });
+
+        });
+
+    });
+}
+
+// This creates a "pyramid" / deeply nested structure.
+
+// Solution:
+// Use Promises, async/await, or separate functions
+// to avoid excessive callback nesting.
+
 
 // -----------------------------------------
 // Best Practices
