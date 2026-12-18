@@ -1,103 +1,53 @@
 const http = require("http")
 const fs = require("fs")
 const path = require("path")
-const {
-    readStudents,
-    addStudent,
-    searchStudent,
-    deleteStudent
-} = require("./app")
+const { readStudents, addStudent, searchStudent, deleteStudent } = require("./app")
 
-const PORT = 3000
+const server = http.createServer((req, res) => {
+    const url = new URL(req.url, "http://localhost:3000")
 
-function sendJson(res, statusCode, payload){
-    res.writeHead(statusCode, { "Content-Type": "application/json" })
-    res.end(JSON.stringify(payload))
-}
+    if (req.method === "GET" && url.pathname === "/") {
+        res.writeHead(200, { "Content-Type": "text/html" })
+        res.end(fs.readFileSync(path.join(__dirname, "index.html"), "utf-8"))
+        return
+    }
 
-function readRequestBody(req){
-    return new Promise((resolve, reject)=>{
+    if (req.method === "GET" && url.pathname === "/students") {
+        res.writeHead(200, { "Content-Type": "application/json" })
+        res.end(JSON.stringify(readStudents()))
+        return
+    }
+
+    if (req.method === "GET" && url.pathname === "/search") {
+        const student = searchStudent(Number(url.searchParams.get("id")))
+        res.writeHead(200, { "Content-Type": "application/json" })
+        res.end(JSON.stringify(student || { message: "No Such Student Found" }))
+        return
+    }
+
+    if (req.method === "POST" && url.pathname === "/add") {
         let body = ""
-        req.on("data", (chunk)=>{ body += chunk })
-        req.on("end", ()=>{
-            try{
-                resolve(body ? JSON.parse(body) : {})
-            }
-            catch(err){
-                reject(err)
-            }
+        req.on("data", (chunk) => { body += chunk })
+        req.on("end", () => {
+            const { name, university, course } = JSON.parse(body)
+            const student = addStudent(name, university, course)
+            res.writeHead(200, { "Content-Type": "application/json" })
+            res.end(JSON.stringify(student))
         })
-        req.on("error", reject)
-    })
-}
-
-const server = http.createServer(async (req, res)=>{
-    const reqUrl = new URL(req.url, `http://localhost:${PORT}`)
-    const pathname = reqUrl.pathname
-
-    if(req.method === "GET" && pathname === "/"){
-        const htmlPath = path.join(__dirname, "index.html")
-        const html = fs.readFileSync(htmlPath, "utf-8")
-        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" })
-        res.end(html)
         return
     }
 
-    if(req.method === "GET" && pathname === "/api/students"){
-        const students = readStudents()
-        sendJson(res, 200, { students })
+    if (req.method === "DELETE" && url.pathname === "/delete") {
+        const deleted = deleteStudent(Number(url.searchParams.get("id")))
+        res.writeHead(200, { "Content-Type": "application/json" })
+        res.end(JSON.stringify({ deleted }))
         return
     }
 
-    if(req.method === "GET" && pathname === "/api/students/search"){
-        const id = Number(reqUrl.searchParams.get("id"))
-        if(!id){
-            sendJson(res, 400, { error: "Valid student ID is required" })
-            return
-        }
-        const student = searchStudent(id)
-        if(!student){
-            sendJson(res, 404, { error: "No Such Student Found" })
-            return
-        }
-        sendJson(res, 200, { student })
-        return
-    }
-
-    if(req.method === "POST" && pathname === "/api/students"){
-        try{
-            const { name, university, course } = await readRequestBody(req)
-            if(!name || !university || !course){
-                sendJson(res, 400, { error: "Name, university, and course are required" })
-                return
-            }
-            const student = addStudent(name.trim(), university.trim(), course.trim())
-            sendJson(res, 201, { student })
-        }
-        catch(err){
-            sendJson(res, 400, { error: "Invalid JSON body" })
-        }
-        return
-    }
-
-    if(req.method === "DELETE" && pathname === "/api/students"){
-        const id = Number(reqUrl.searchParams.get("id"))
-        if(!id){
-            sendJson(res, 400, { error: "Valid student ID is required" })
-            return
-        }
-        const deleted = deleteStudent(id)
-        if(!deleted){
-            sendJson(res, 404, { error: "No Such Student Found" })
-            return
-        }
-        sendJson(res, 200, { message: "Student Deleted Successfully" })
-        return
-    }
-
-    sendJson(res, 404, { error: "Not Found" })
+    res.writeHead(404)
+    res.end("Not Found")
 })
 
-server.listen(PORT, ()=>{
-    console.log(`Server running at http://localhost:${PORT}`)
+server.listen(3000, () => {
+    console.log("Server running on http://localhost:3000")
 })
